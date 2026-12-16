@@ -1,29 +1,12 @@
 
-%%%% Generic manuscript mode, required for submission
-%%%% and peer review
 \documentclass[manuscript,screen,review]{acmart}
-%% Fonts used in the template cannot be substituted; margin 
-%% adjustments are not allowed.
-%%
-%% \BibTeX command to typeset the BibTeX logo in the docs
-%\AtBeginDocument{%
-  %\providecommand\BibTeX{{%
-    %\normalfont B\kern-0.5em{\scshape i\kern-0.25em b}\kern-0.8em\TeX}}}
+\usepackage{float}
 
 
 \begin{document}
 
-%%
-%% The "title" command has an optional parameter,
-%% allowing the author to define a "short title" to be used in page headers.
 \title{Economic fundamentals: In a period of rapid expansion}
 
-%%
-%% The "author" command and its associated commands are used to define
-%% the authors and their affiliations.
-%% Of note is the shared affiliation of the first two authors and the
-%% "author note" and "authornotemark" commands
-%% used to denote shared contribution to the research.
 \author{Kristofer T. DeYoung}
 \email{kristofer.DeYoung@gmail.com}
 \affiliation{%
@@ -34,30 +17,21 @@
 
 \renewcommand{\shortauthors}{K DeYoung}
 
-%%
-%% The abstract is a summary of the work to be presented in the
-%% article.
 \begin{abstract}
 This research explores the use of machine learning (ML) techniques to classify companies based on their balance sheet performance from 2011 to 2016, with the objective of predicting their stock market success from 2017 to 2023. We employ methods such as Random Forest and Decision Tree classifiers, focusing on critical financial ratios like AssetsCurrentRatio, AssetsRatio, DebtToEquityRatio, ReturnOnAssets, CashRatio, OperatingCashFlowRatio, and AssetTurnoverRatio. Our hypothesis posits that a company's financial health and management efficiency, as reflected in these ratios, are indicative of its future stock performance. The study reveals that although the machine learning models yield modest accuracy, the identification of top-performing companies using these models can significantly contribute to investment strategies. This finding underscores the potential of ML in financial analysis, suggesting that even moderate predictive accuracy can be valuable, especially when supplemented with thorough financial due diligence.
 \end{abstract}
 
-%%
-%% Keywords. The author(s) should pick words that accurately describe
-%% the work being presented. Separate the keywords with commas.
-\keywords{Finance, balance-sheets, stockmarket, Random Forest, Decision tree, AssetsCurrentRatio, AssetsRatio, DebtToEquityRatio, ReturnOnAssets, CashRatio, OperatingCashFlowRatio, AssetTurnoverRatio}
+\keywords{Finance, balance sheets, stock market, Random Forest, Decision tree, AssetsCurrentRatio, AssetsRatio, DebtToEquityRatio, ReturnOnAssets, CashRatio, OperatingCashFlowRatio, AssetTurnoverRatio}
 
-%%
-%% This command processes the author affiliation and title
-%% information and builds the first part of the formatted document.
 \maketitle
 \newpage
 \section{Introduction}
 
-The advent of the next industrial revolution, propelled by Artificial Intelligence (AI), is on the horizon. This era, characterized by innovation and optimism, will reach its zenith when AI becomes seamlessly integrated into technology, accessible not just to a select few but widely available to the general populace. The journey towards this integration is expected to initiate a new hype cycle akin to the Gartner Hype Cycle \cite{GartnerHypeCycle}. This phase is anticipated to attract substantial investment in AI-related ventures, fueled by a combination of investor enthusiasm and the Fear of Missing Out (FOMO) on potential market gains. However, this rush often overlooks economic fundamentals, leading to "window dressing," especially in the phase leading up to Initial Public Offerings (IPOs).
+The advent of the next industrial revolution, propelled by Artificial Intelligence (AI), is on the horizon. This era, characterized by innovation and optimism, will reach its zenith when AI becomes seamlessly integrated into technology, accessible not just to a select few but widely available to the general populace. The journey towards this integration is expected to initiate a new hype cycle akin to the Gartner Hype Cycle \cite{GartnerHypeCycle}. This phase is anticipated to attract substantial investment in AI-related ventures, fueled by a combination of investor enthusiasm and the Fear of Missing Out (FOMO) on potential market gains. However, this rush often overlooks economic fundamentals, leading to ``window dressing,'' especially in the phase leading up to Initial Public Offerings (IPOs).
 
-Historically, such hype cycles have often culminated in economic "bubbles" that eventually burst. The "tulip mania" of the 17th century \cite{BiggestEconomicBubbles2023} and the dot-com bubble of the late 1990s \cite{DotcomBubbleDefinition2023} serve as prime examples. Post-bubble, it's often the well-managed companies that survive and thrive, leveraging their robust foundations to attract talent and resources.
+Historically, such hype cycles have often culminated in economic ``bubbles'' that eventually burst. The ``tulip mania'' of the 17th century \cite{BiggestEconomicBubbles2023} and the dot-com bubble of the late 1990s \cite{DotcomBubbleDefinition2023} serve as prime examples. Post-bubble, it's often the well-managed companies that survive and thrive, leveraging their robust foundations to attract talent and resources.
 
-This project explores the notion of "responsible growth" in the context of AI-driven economic expansion. It seeks to understand whether a solid financial foundation can enhance a company's chances of enduring periods of economic contraction. Management efficiency, market saturation, and idea viability are all vital for a company's success, but this research posits that effective equity management is critical. The study will focus on financial metrics like debt ratios, sales growth, and earnings to differentiate between well-managed and poorly-managed companies.
+This project explores the notion of ``responsible growth'' in the context of AI-driven economic expansion. It seeks to understand whether a solid financial foundation can enhance a company's chances of enduring periods of economic contraction. Management efficiency, market saturation, and idea viability are all vital for a company's success, but this research posits that effective equity management is critical. The study will focus on financial metrics like debt ratios, sales growth, and earnings to differentiate between well-managed and poorly-managed companies.
 
 The project aims to develop a classifier model to assess a company's foundational strength using market-specific data and adjusting for current market conditions. This model will help gauge a company's resilience amid the cyclical patterns of rapid economic expansions. While this is an initial exploration, and there is much to learn about which AI models might be best suited for this task, the application of machine learning could provide valuable insights into the foundational strength and long-term viability of companies in the face of fast-paced economic changes.
 
@@ -83,11 +57,13 @@ This API \cite{USStocksFundamentals} provides free access to fundamental stock d
 No error corrections are currently performed, so accuracy relies on SEC filings.
 
 \subsubsection{Stock Price - Yahoo Finance}
-Initial attempts to scrape closing prices encountered challenges. The initial scraping method, which requested closing prices for a specified range, was improved in subsequent iterations. However, to ensure stability, it became necessary to pull monthly stock data, leading to a larger dataset. The S&P 500, often seen as a benchmark for U.S. stock market health, showed a 99.93\% increase during the study period. The following table is a comparison of Old mean prices from initial scraping to the latest revised version and finally cleaned. The table column group is a binning strategy that evenly splits all stock percentage change; this can be explained in further detail.  
+Initial attempts to scrape closing prices encountered challenges. The initial scraping method, which requested closing prices for a specified range, was improved in subsequent iterations. However, to ensure stability, it became necessary to pull monthly stock data, leading to a larger dataset. The S\&P 500, often seen as a benchmark for U.S. stock market health, showed a 99.93\% increase during the study period. Table~\ref{tab:versions} compares the mean price change per group from the initial scraping, the revised version and the final cleaned data. The groups split all stocks evenly by price change, as explained under EDA below.  
 \begin{table}[H]
+\caption{Mean price change per performance group across data versions}
+\label{tab:versions}
 \begin{tabular}{llll}
 \toprule
-Group & Old Mean close prices & New Mean close prices & Cleaned data\\
+Group & Old mean change (\%) & New mean change (\%) & Cleaned data (\%)\\
 \midrule
 0     & -96.501477  & -93.674731 & -95.637358\\
 1     & -63.820363  & -55.582826 & -59.234040\\
@@ -100,6 +76,8 @@ Group & Old Mean close prices & New Mean close prices & Cleaned data\\
 Comparisons of old and new mean close prices across different groups are shown below, highlighting the discrepancies. Adjusted relative prices were also considered but found to have limitations, especially pre-2007, due to rounding errors and outdated dividend information \cite{nortonAdjustedClosingPrices2011}. Consequently, the study opted to use close prices. Some extreme examples are provided in the table:
 
 \begin{table}[H]
+\caption{Extreme examples: price change from close vs adjusted close prices}
+\label{tab:adjusted}
 \resizebox{\columnwidth}{!}{%
 \begin{tabular}{rllrrrr}
 \toprule
@@ -117,10 +95,12 @@ CIK & Ticker & Name & Start Price & Current Price & Percentage Change & Percenta
 The author notes that further research into a method of filtering accurate data or assessing an alternative data source could provide value. 
 
 
-\subsubsection{Gov SEC}
-Mapping between SEC ID (CIK) and ticker was crucial. Initially, a JSON mapping file from \cite{SECGovAccessing} and the sec\_cik\_mapper library were used, mapping over 4,500 tickers from a dataset with over 10000. The challenge also included handling stock and warrant information, as SEC ID is sometimes mapped to multiple tickers, causing over-representation in the dataset. This was particularly evident with SPA-Cs (Special Purpose Acquisition Companies), as observed in the table.
+\subsubsection{SEC CIK-to-Ticker Mapping}
+Mapping between SEC ID (CIK) and ticker was crucial. Initially, a JSON mapping file from \cite{SECGovAccessing} and the sec\_cik\_mapper library were used, mapping over 4,500 tickers from a dataset with over 10000. The challenge also included handling stock and warrant information, as SEC ID is sometimes mapped to multiple tickers, causing over-representation in the dataset. This was particularly evident with SPACs (Special Purpose Acquisition Companies), as observed in Table~\ref{tab:spac}.
 
 \begin{table}[H]
+\caption{SEC IDs mapped to several tickers: SPAC shares, units and warrants}
+\label{tab:spac}
 \resizebox{\columnwidth}{!}{%
 \begin{tabular}{rllrrrr}
 \toprule
@@ -140,13 +120,15 @@ CIK & Ticker & Name & Start Price & Current Price & Percentage Change & Percenta
 \end{tabular}
 }
 \end{table}
-The table Armada Acquisition Corp. I with the ticker symbol AACI would be the stock, while AACIU is the combination of stock and warrants, and AACIW is the warrants only.\cite{iArmadaAcquisitionCorp2021} Another example is AACT-WT, which is also a way to display warrants. SPAC, whose sole purpose is to be a listed company, could purchased by an unlisted company, forgoing standard procedures and stringent requirements associated with being a listed company. There is a lot of discussion on ethics in SPACs:s; however, this is outside the scope of this paper. They're essential to do as they represent the opposite of what this paper is trying to achieve: using balance sheets as predictors for future stock market growth.
+The table Armada Acquisition Corp. I with the ticker symbol AACI would be the stock, while AACIU is the combination of stock and warrants, and AACIW is the warrants only.\cite{iArmadaAcquisitionCorp2021} Another example is AACT-WT, which is also a way to display warrants. A SPAC, whose sole purpose is to be a listed company, can be purchased by an unlisted company, forgoing standard procedures and stringent requirements associated with being a listed company. There is much discussion of the ethics of SPACs; however, this is outside the scope of this paper. Removing them is essential, as they represent the opposite of what this paper is trying to achieve: using balance sheets as predictors for future stock market growth.
 
 \subsection{Cleaning}
 
 To focus solely on stocks and exclude warrants, the dataset was filtered to keep the shortest ticker length per SEC ID, resulting in 8,381 rows out of the initial 10422 rows. This process likely excluded some relevant data but was necessary to eliminate irrelevant data points, especially from SPACs.
 
-\begin{table}
+\begin{table}[H]
+\caption{Duplicate tickers under the same SEC ID}
+\label{tab:duplicates}
 \resizebox{\columnwidth}{!}{%
 \begin{tabular}{rllrrrr}
 \toprule
@@ -166,14 +148,14 @@ CIK & Ticker & Name & Start Price & Current Price & Percentage Change & Percenta
 Duplicates were identified and assessed for relevance. For example, different tickers with minor variations under the same CIK were found. These duplicates are more challenging to evaluate in terms of their contribution to the dataset, but the first iterations kept, in turn, providing a one-on-one mapping.
 
 \textbf{Outlier Detection:}
-Stocks that lost all their value were maintained in the dataset, providing valuable context for the machine learning model despite unbalancing the data. Extreme prices were identified and removed based on a fixed one-percentile cutoff to balance the sample. The result of the restricted choice in removing outliers can be observed in the boxplot below; a significant number of companies still fall outside the fourth quartile, i.e., the 90th percentile. These are usually categorized as outliers; however, this would essentially remove companies such as Amazon and Advanced Micro Devices, which provide valuable detail on the workings of the market. 
+Stocks that lost all their value were maintained in the dataset, providing valuable context for the machine learning model despite unbalancing the data. Extreme prices were identified and removed based on a fixed one-percentile cutoff to balance the sample. The result of the restricted choice in removing outliers can be observed in the boxplot below; a significant number of companies still fall beyond the upper whisker of the boxplot (1.5 times the interquartile range above the third quartile). These are usually categorized as outliers; however, this would essentially remove companies such as Amazon and Advanced Micro Devices, which provide valuable detail on the workings of the market. 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.75\linewidth]{Plots/boxplot_percentage_change.png}
-    \caption{Enter Caption}
-    \label{fig:enter-label}
+    \caption{Distribution of stock price change, January 2017 to November 2023, after cleaning}
+    \label{fig:boxplot}
 \end{figure}
-It is interesting to observe that the median Percentage change is negative over the given period,  which is vastly different from the percentage increase of the s\&p500 index over the given period. The S\&P500 and NASDAQ are commonly referred to as being representative of the us stock market; these indexes are a weight on the market cap of each company; thus, when observing their trend over time, the Percentage increase for a larger company weights heavier on the total, as of present, the magnificent 7  represents a total 28\% of s\&p500.
+It is interesting to observe that the median percentage change is negative over the given period, which is vastly different from the increase of the S\&P 500 index over the same period. The S\&P 500 and NASDAQ are commonly regarded as representative of the US stock market; these indexes weight each company by its market capitalization, so the largest companies dominate their trend. At the time of writing, the ``Magnificent 7'' made up about 28\% of the S\&P 500:
 \begin{itemize}
     \item Meta Platforms (META)
     \item Nvidia (NVDA)
@@ -196,6 +178,8 @@ The study opted to keep low-starting-price CIKs, as a low stock price per se doe
 The study opted to keep low-current-price CIKs,  as a stock within the given time has lost all its value; it basically indicates a situation where technically bankrupt; however, there are many occurrences within the data that are not being considered where stock is also delisted for different reasons. Without mining data from the sec gov in regard to the specific filling either delisting because the store was purchased by a private owner or related to bankruptcy, it is hard to determine the underlying reason.
 
 \begin{table}[H]
+\caption{Largest price changes from near-zero starting prices}
+\label{tab:penny}
 \resizebox{\columnwidth}{!}{%
 \begin{tabular}{rllrrr}
 \toprule
@@ -213,7 +197,7 @@ SEC ID & Ticker & Latest Name & Start Price & Current Price & Percentage Change 
 
 
 
-Import as the date has a lot of nan value as result of space in comma separated list, as many companies don't use ever field available we filling their reports we'll replace the NaN values with 0 as that what space represents. As a lot was missing data points even within an individual company filling on a quarterly basis, there was variation in what years had been filled spanned anywhere from between 2011 and 2017; it was determined that for using this averaging, the available data for each chosen data-point. It would give the best possible sample without losing too much information to the machine-learning model. A balance should vary a little through the quarter; however, it should add up in the end, leading the author for the use case to accept differences as we decimate ratios between companies to predict long-term growth.
+Many fields in the imported data were empty, because companies do not use every available field in their filings; these NaN values were replaced with 0, which is what an empty field represents. Data points were also missing within individual companies' quarterly filings, and the years covered varied between 2011 and 2017. Each chosen data point was therefore averaged over the available filings, giving the largest possible sample without losing too much information for the machine-learning model. Balance-sheet items vary somewhat from quarter to quarter but should even out over the year, so the author accepted these differences, given that the ratios are used to compare companies' long-term growth.
 
 
 \subsubsection{EDA}
@@ -222,8 +206,8 @@ To facilitate the machine learning model's classification task, the dataset was 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.75\linewidth]{Plots/Percentage_Change_by_Groups.png}
-    \caption{Enter Caption}
-    \label{fig:enter-label}
+    \caption{Mean price change in each of the five performance groups}
+    \label{fig:groups}
 \end{figure}
 
 The dataset underwent normalization to create a comparative metric. Aggregated metrics, commonly used in financial analysis, help level out discrepancies between companies of varying sizes. By calculating ratios, we gain insights into each company's financial health and management effectiveness, irrespective of its size. The key ratios computed were: 
@@ -241,6 +225,8 @@ The dataset underwent normalization to create a comparative metric. Aggregated m
 The distribution of these ratios across the dataset is summarized in the table below, providing an overview of the financial health and operational efficiency of the companies:
 
 \begin{table}[H]
+\caption{Distribution of the financial ratios}
+\label{tab:ratios}
 \resizebox{\columnwidth}{!}{%
 \begin{tabular}{lrrrrrrr}
 \toprule
@@ -263,7 +249,7 @@ The distribution of the financial ratios reveals several important characteristi
 \begin{enumerate}
     \item Wide Range: The maximum values for some ratios (e.g., AssetsCurrentRatio, AssetsRatio, DebtToEquityRatio) are incredibly high compared to their respective means and medians. This suggests the presence of outliers or extreme values, potentially due to massive companies or those with unique financial structures.
     \item Negative Values: The minimum values for ratios like DebtToEquityRatio and ReturnOnAssets are negative. This could indicate companies with more liabilities than assets (leading to negative equity) or companies that incurred losses (negative net income), respectively.
-    \item High Standard Deviation: Ratios like AssetsCurrentRatio and DebtToEquityRatio have a high standard deviation. This indicates a large variability in the financial health and capital structure among the companies in your dataset.
+    \item High Standard Deviation: Ratios like AssetsCurrentRatio and DebtToEquityRatio have a high standard deviation. This indicates a large variability in the financial health and capital structure among the companies in the dataset.
     \item Return On Assets (ROA): The mean ROA is negative (-1.32), indicating that, on average, companies in this dataset are not generating positive returns from their assets. This could be a sign of overall poor performance or a large number of companies operating at a loss.
     \item Liquidity Ratios (Current and Cash Ratios): The mean values for the AssetsCurrentRatio and CashRatio are above 1, but their wide range suggests a diverse liquidity position across different companies. Some companies have high liquidity, while others might be struggling to meet short-term obligations.
     \item Asset Turnover Ratio: The mean value of 0.63 indicates that, on average, companies are generating \$0.63 in sales for every dollar of assets. This ratio varies widely across the dataset, pointing to differences in operational efficiency.
@@ -274,7 +260,7 @@ In summary, the distribution of the financial ratios indicates diverse financial
 
 \subsection{Modelling process}
 
-\subsection{Correlation}
+\subsubsection{Correlation}
 A Pearson correlation coefficient was used in a correlation matrix to detect any other attributes significant to the prediction model. The following formula determines any linear relationships between the characteristics of the data set. 
 
 \begin{equation*}
@@ -286,8 +272,8 @@ A Pearson correlation coefficient was used in a correlation matrix to detect any
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.75\linewidth]{Plots/correlation_matrix.png}
-    \caption{Enter Caption}
-    \label{fig:enter-label}
+    \caption{Pearson correlation matrix of the features}
+    \label{fig:correlation}
 \end{figure}
 
 
@@ -298,6 +284,8 @@ A Pearson correlation coefficient was used in a correlation matrix to detect any
 \section{Experimentation and Results}
 
 \begin{table}[H]
+\caption{Classification report for the random forest (one-vs-rest)}
+\label{tab:report}
 \resizebox{\columnwidth}{!}{%
 \begin{tabular}{lllll}
 & precision    & recall & f1-score & support     \\
@@ -306,7 +294,7 @@ A Pearson correlation coefficient was used in a correlation matrix to detect any
 2            & 0.41   & 0.41     & 0.41    & 341  \\
 3            & 0.31   & 0.24     & 0.27    & 331  \\
 4            & 0.35   & 0.41     & 0.38    & 336  \\
-accuracy     & 0.40   & 1667     &         &      \\
+accuracy     &        &          & 0.40    & 1667 \\
 macro avg    & 0.38   & 0.39     & 0.38    & 1667 \\
 weighted avg & 0.38   & 0.40     & 0.38    & 1667
 \end{tabular}
@@ -316,8 +304,8 @@ weighted avg & 0.38   & 0.40     & 0.38    & 1667
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.75\linewidth]{Plots/feature_importances.png}
-    \caption{Enter Caption}
-    \label{fig:enter-label}
+    \caption{Random forest feature importances}
+    \label{fig:importances}
 \end{figure}
 
 
@@ -325,8 +313,8 @@ weighted avg & 0.38   & 0.40     & 0.38    & 1667
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.75\linewidth]{Plots/precision_recall_curve.png}
-    \caption{Enter Caption}
-    \label{fig:enter-label}
+    \caption{Precision--recall curves per group (one-vs-rest)}
+    \label{fig:precision-recall}
 \end{figure}
 
 
@@ -335,51 +323,51 @@ weighted avg & 0.38   & 0.40     & 0.38    & 1667
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.75\linewidth]{Plots/confusion_matrix.png}
-    \caption{Enter Caption}
-    \label{fig:enter-label}
+    \caption{Confusion matrix for the five performance groups}
+    \label{fig:confusion}
 \end{figure}
 
 
-The OneVsRestClassifier (OvR) is a machine-learning strategy for multi-class classification problems. The study uses a binary classification algorithm, Random Forest, for a multi-class problem. It determined that the ability to analyze the Receiver Operating Characteristic (ROC) curve is a graphical plot that could better illustrate the threshold of the model. 
+The OneVsRestClassifier (OvR) is a machine-learning strategy for multi-class classification problems. The study uses a binary classification algorithm, Random Forest, for a multi-class problem. The Receiver Operating Characteristic (ROC) curve was used because it shows the model's performance across all classification thresholds. 
 
 AUC: The area under the curve (AUC) of the ROC plot measures the model's ability to distinguish between the classes. 
-By analyzing the ROC curves and AUC scores for each group, you can assess how well the model can distinguish each group from the rest. Whereas a higher AUC for a particular group means that the model is very capable of distinguishing that group from others based on the given features.
+By analyzing the ROC curves and AUC scores for each group, one can assess how well the model distinguishes each group from the rest. A higher AUC for a particular group means that the model is very capable of distinguishing that group from others based on the given features.
 \begin{figure}[H]
 
     \includegraphics[width=0.45\linewidth]{Plots/roc_curve_class_0.png}
-    \caption{Enter Caption}
-    \label{fig:enter-label}
+    \caption{ROC curve, group 0 vs the rest}
+    \label{fig:roc-0}
 \end{figure}
 
 \begin{figure}[H]
     \includegraphics[width=0.45\linewidth]{Plots/roc_curve_class_1.png}
-    \caption{Enter Caption}
-    \label{fig:enter-label}
+    \caption{ROC curve, group 1 vs the rest}
+    \label{fig:roc-1}
 \end{figure}
 \begin{figure}
     \centering
     \includegraphics[width=0.45\linewidth]{Plots/roc_curve_class_2.png}
-    \caption{Enter Caption}
-    \label{fig:enter-label}
+    \caption{ROC curve, group 2 vs the rest}
+    \label{fig:roc-2}
 \end{figure}
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.45\linewidth]{Plots/roc_curve_class_3.png}
-    \caption{Enter Caption}
-    \label{fig:enter-label}
+    \caption{ROC curve, group 3 vs the rest}
+    \label{fig:roc-3}
 \end{figure}
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.45\linewidth]{Plots/roc_curve_class_4.png}
-    \caption{Enter Caption}
-    \label{fig:enter-label}
+    \caption{ROC curve, group 4 vs the rest}
+    \label{fig:roc-4}
 \end{figure}
 
 
 \subsection{Experimental setup}
 
-Initially, multiple methods were evaluated, such as K-mean for use clustering and matching mean market increases over time and also decision tree; however, this resulted in worse initial results.
+Initially, multiple methods were evaluated, such as K-means clustering (matching clusters to mean market increases over time) and a single decision tree; however, both gave worse initial results.
 
 
 
@@ -387,8 +375,10 @@ Initially, multiple methods were evaluated, such as K-mean for use clustering an
 
 \subsection{Discussion of results}
 
-Though the results seem low, it might depend on how close the prediction is. If, for example, it classifies a three as 4, it would be that bad; however, if it misclassifies 0 as four would act as a very predictor.  
-\begin{table}
+With five equally sized groups, random guessing would be right 20\% of the time, so the overall accuracy of 40\% is twice the chance rate. The model is best at identifying the worst performers (group 0: precision 0.55, recall 0.68; Table~\ref{tab:report}). Though the results seem low, their usefulness also depends on how close the wrong predictions are: if, for example, the model classifies a group 3 company as group 4, the error is not that bad; misclassifying a group 0 company as group 4, however, would make it a very poor predictor.  
+\begin{table}[H]
+\caption{Mean price change by group: predicted vs actual}
+\label{tab:predicted}
 \begin{tabular}{lrr}
 \toprule
 Group & Predicted Percentage & Actual Percentage \\
@@ -405,33 +395,34 @@ Group & Predicted Percentage & Actual Percentage \\
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.75\linewidth]{Plots/monthly_average_close_price.png}
-    \caption{Enter Caption}
-    \label{fig:enter-label}
+    \caption{Monthly average close price of companies by predicted group, January 2017 to November 2023}
+    \label{fig:monthly-price}
 \end{figure}
 
-The diversity, including some extreme values and variances, seems to impact the performance of machine learning models, as these models might struggle to generalize across such a wide range of financial situations. The author recommends it to be beneficial to investigate further as understanding the extreme values and considering ways to handle them could improve model performance.
+The diversity, including some extreme values and variances, seems to impact the performance of machine learning models, as these models might struggle to generalize across such a wide range of financial situations. The author recommends investigating further, as understanding the extreme values and ways to handle them could improve model performance.
 
 
 \subsection{Sources of Error}
 
-There are so many assumptions being made throughout the study that there is a chance for multiple errors, 
+The study relies on several assumptions, each of which may introduce error:
+\begin{itemize}
+    \item Missing balance-sheet values were replaced with 0, which treats an unreported item as zero.
+    \item Balance-sheet items were averaged over whichever years each company filed between 2011 and 2017, so the periods are not identical across companies.
+    \item Close prices were used rather than adjusted close prices, so dividends and stock splits are not reflected in the returns.
+    \item The CIK-to-ticker mapping kept the shortest ticker per SEC ID, which may have dropped relevant share classes.
+    \item The reason a stock was delisted (bankruptcy or acquisition) is unknown, so a stock that lost all its value may have been bought out rather than failed.
+    \item Group means are equal-weighted, while the S\&P 500 is weighted by market capitalization, so comparisons with the index are imperfect.
+    \item The precision--recall curves (Figure~\ref{fig:precision-recall}) were computed from predicted classes rather than predicted probabilities, so each curve has only three points.
+\end{itemize}
 
 
 \section{Conclusion}
 
-To conclude, the stock market is tough to predict; there are vast differences even between companies within the same Industrial sector. It can be essential to use weighted metrics to benchmark model performance to broad market indexes. This would, in turn, create quicker iteration in identifying the version. Furthermore, for the iteration cycle of cleaning and improving the originating data by identifying what thought key indicators only resulted in the model performance getting progressively worse. The author notes the resulting over-scoping the this project, and further and more analysis could be done in choosing a better model. However, the saying goes that they make consistent market predictions, and the few that hold the secret most likely keep it locked away. If you do as everyone else, you can expect average returns.
+To conclude, the random forest placed companies in the right performance group 40\% of the time, twice the 20\% chance rate, and was best at spotting the companies that went on to perform worst. Still, the stock market is tough to predict; there are vast differences even between companies within the same Industrial sector. It can be essential to use weighted metrics to benchmark model performance to broad market indexes. This would, in turn, allow quicker iteration in identifying the best version. Furthermore, iterations of cleaning the source data and selecting what were thought to be key indicators only made the model's performance progressively worse. The author notes that the project was over-scoped, and further analysis could be done in choosing a better model. As the saying goes, those who can make consistent market predictions most likely keep the secret to themselves. If you do as everyone else, you can expect average returns.
 
 
-%%
-%% The next two lines define the bibliography style to be used and
-%% the bibliography file.
 \bibliographystyle{ACM-Reference-Format}
 \bibliography{Ref}
 
-%%
-%
 
 \end{document}
-\endinput
-%%
-%% End of file `sample-authordraft.tex'.
