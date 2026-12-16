@@ -2,7 +2,7 @@
 
 In a market driven by hype, do companies with stronger finances hold up better when it turns? Between 19 February and 8 April 2025 the S&P 500 fell 18.8% after two years of AI-driven gains, then rose 38.5% from the low by year end. This project tests whether FY2024 fundamentals (leverage, debt service, profitability, growth and valuation, all public before the fall) explain how far each of 334 S&P 500 stocks fell and how much it recovered, beyond what beta and sector already explain.
 
-It finishes a research proposal written in 2023 for the Machine Learning course in the BSc Applied Data Science at Noroff University College ([`proposal_2023/`](proposal_2023/)). The analysis was carried out in December 2026.
+It is a follow-up to a 2023 study from the Machine Learning course in the BSc Applied Data Science at Noroff University College. That study ([`paper_2023/`](paper_2023/)) asked the same question over the long run: it classified about 8,400 US-listed companies by their 2011–2016 balance-sheet ratios (from SEC XBRL filings, keeping companies that later lost all their value) into five groups by stock performance from January 2017 to November 2023. A random forest reached 40% accuracy against 20% for chance. The 2026 study tests the short run: one sharp sell-off. The analysis was carried out in December 2026.
 
 ![S&P 500 around the 2025 sell-off](figures/event_window.png)
 
@@ -20,7 +20,7 @@ It finishes a research proposal written in 2023 for the Machine Learning course 
 
 ![Full-model coefficients](figures/coefficients.png)
 
-**What it means for the original question.** The 2023 proposal expected sound fundamentals to help companies endure a contraction. That is not supported for 2025, a short, policy-driven shock that reversed within months. Multi-year busts such as 2000–2002 or 2008, where refinancing risk can sink indebted firms, may behave differently; testing those needs historical data that includes companies that failed (CRSP/Compustat).
+**How it fits with the 2023 study.** Over six years, balance-sheet ratios carried a modest signal (2023: 40% accuracy on five groups vs 20% chance). Over seven weeks in 2025 they carried almost none once market exposure was known. Read together: fundamentals may matter for which companies compound over years, but in a fast, policy-driven sell-off, stocks move with the market. A multi-year bust such as 2000–2002 or 2008, where refinancing risk can sink indebted firms, would be the natural next test.
 
 ## Method
 
@@ -38,7 +38,8 @@ It finishes a research proposal written in 2023 for the Machine Learning course 
 | [`src/fetch_data.py`](src/fetch_data.py) | Downloads constituents (Wikipedia), prices and annual statements (Yahoo Finance) |
 | [`src/build_features.py`](src/build_features.py) | Builds one row per stock: fundamentals, controls and outcomes |
 | `figures/` | Charts exported by the notebook |
-| [`proposal_2023/`](proposal_2023/) | The original 2023 proposal and first exploratory notebook |
+| [`paper_2023/`](paper_2023/) | LaTeX source of the 2023 study, edited in Overleaf; see [Editing the 2023 paper](#editing-the-2023-paper) |
+| [`proposal_2023/`](proposal_2023/) | The 2023 research proposal and a first exploratory notebook |
 
 ## Reproduce
 
@@ -51,6 +52,17 @@ jupyter notebook notebooks/analysis.ipynb
 ```
 
 Data is not committed: Yahoo Finance data is for personal use, so fetch your own copy. Yahoo revises statements over time, so a fresh download can shift the numbers slightly. Results above use data downloaded in December 2026.
+
+## Editing the 2023 paper
+
+The 2023 paper's LaTeX source in `paper_2023/` is edited in Overleaf, which syncs it to a separate private repo included here with `git subtree`.
+
+| To... | Do this |
+| --- | --- |
+| Bring Overleaf edits here | In Overleaf: Menu → GitHub → **Push changes**. Then run `./sync-paper.sh pull` |
+| Send edits made here to Overleaf | Commit them, run `./sync-paper.sh push`, then in Overleaf: Menu → GitHub → **Pull changes** |
+
+Sync before switching sides, and never force-push to the paper repo: rewriting its history breaks Overleaf's sync.
 
 ## Limits
 
