@@ -1,0 +1,5 @@
+# Yahoo Finance data is for personal use: fetch it yourself with src/fetch_data.py
+data/
+.ipynb_checkpoints/
+__pycache__/
+.venv/
