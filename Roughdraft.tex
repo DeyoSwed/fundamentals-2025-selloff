@@ -1,0 +1,382 @@
+
+%%
+%% The abstract is a summary of the work to be presented in the
+%% article.
+\begin{abstract}
+This research explores the use of machine learning (ML) techniques to classify companies based on their balance sheet performance from 2011 to 2016, with the objective of predicting their stock market success from 2017 to 2023. We employ methods such as Random Forest and Decision Tree classifiers, focusing on key financial ratios like AssetsCurrentRatio, AssetsRatio, DebtToEquityRatio, ReturnOnAssets, CashRatio, OperatingCashFlowRatio, and AssetTurnoverRatio. Our hypothesis posits that a company's financial health and management efficiency, as reflected in these ratios, are indicative of its future stock performance. The study reveals that although the machine learning models yield modest accuracy, the identification of top-performing companies using these models can significantly contribute to investment strategies. This finding underscores the potential of ML in financial analysis, suggesting that even moderate predictive accuracy can be valuable, especially when supplemented with thorough financial due diligence.
+\end{abstract}
+
+%%
+%% Keywords. The author(s) should pick words that accurately describe
+%% the work being presented. Separate the keywords with commas.
+\keywords{Finance, balance-sheets, stockmarket, Random Forest, Decision tree, AssetsCurrentRatio, AssetsRatio, DebtToEquityRatio, ReturnOnAssets, CashRatio, OperatingCashFlowRatio, AssetTurnoverRatio}
+
+%%
+%% This command processes the author affiliation and title
+%% information and builds the first part of the formatted document.
+\maketitle
+\newpage
+\section{Introduction}
+
+The advent of the next industrial revolution, propelled by Artificial Intelligence (AI), is on the horizon. This era, characterized by innovation and optimism, will reach its zenith when AI becomes seamlessly integrated into technology, accessible not just to a select few but widely available to the general populace. The journey towards this integration is expected to initiate a new hype cycle, akin to the Gartner Hype Cycle \cite{GartnerHypeCycle}. This phase is anticipated to attract substantial investment in AI-related ventures, fueled by a combination of investor enthusiasm and the Fear of Missing Out (FOMO) on potential market gains. However, this rush often overlooks economic fundamentals, leading to "window dressing" especially in the phase leading up to Initial Public Offerings (IPOs).
+
+Historically, such hype cycles have often culminated in economic "bubbles" that eventually burst. The "tulip mania" of the 17th century \cite{BiggestEconomicBubbles2023} and the dot-com bubble of the late 1990s \cite{DotcomBubbleDefinition2023} serve as prime examples. Post-bubble, it's often the well-managed companies that survive and thrive, leveraging their robust foundations to attract talent and resources.
+
+This project explores the notion of "responsible growth" in the context of AI-driven economic expansion. It seeks to understand whether a solid economic foundation can enhance a company's chances of enduring through periods of economic contraction. Management efficiency, market saturation, and idea viability are all vital for a company's success, but this research posits that effective equity management is key. The study will focus on financial metrics like debt ratios, sales growth, and earnings to differentiate between well-managed and poorly managed companies.
+
+Using market-specific data and adjusting for current market conditions, the project aims to develop a classifier model to assess a company's foundational strength. This model will help gauge the resilience of companies amidst the cyclical patterns of rapid economic expansions. While this is an initial exploration and there is much to learn about which AI models might be best suited for this task, the application of Machine Learning could provide valuable insights into the foundational strength and long-term viability of companies in the face of fast-paced economic changes.
+
+
+\section{Methodology}
+
+\subsection{Dataset Description}
+
+\subsubsection{XBRL Filings (Balance Sheets) - US Stock Fundamentals}
+Several sources were evaluated to obtain balance sheet information. While free options like scraping Yahoo Finance were considered, they only provided data for the last four years. As our hypothesis hinges on long-term profitability linked to balance sheet stability, a more comprehensive source was needed. Kaggle were also considered as Bankruptcy Prediction is closely related however there seemed to be never ending list of people using the same clean dataset from the Taiwan Economic Journal for the years 1999–2009\cite{wangUndersamplingBankruptcyPrediction2021}
+
+
+This API \cite{USStocksFundamentals} provides free access to fundamental stock data from XBRL filings with the SEC, covering 12,129 companies with 8,526 unique indicators, including 20 that are comparable across most companies. It is updated daily and includes data for five years, both yearly and quarterly.
+
+\textbf{API Features:}
+\textit{Data Retrieval:} Fetches data using yearly/quarterly periods.
+\textit{Indicator-Specific Queries:} Allows fetching specific indicators for individual or multiple companies.
+\textbf{Data Description and Quality:}
+
+\textit{Source:} Based on XBRL filings to the SEC.
+\textit{Standardization:} Focuses on GAAP (Generally Accepted Accounting Principles) metric.
+\textit{Data Generation:} Fourth-quarter data is generated from yearly reports and previous quarterly reports.
+No error corrections are currently performed, so accuracy relies on SEC filings.
+
+\subsubsection{Stock Price - Yahoo Finance}
+Initial attempts to scrape closing prices encountered challenges. The initial scraping method, which requested closing prices for a specified range, was improved in subsequent iterations. However, to ensure stability, it became necessary to pull monthly stock data, leading to a larger dataset. The S\&P 500, often seen as a benchmark for U.S. stock market health, showed a 99.93\% increase during the study period. The following table is a comparison Old mean prices from initial scraping, to latest revised version and finally cleaned. The table column group is a binning strategy that is evenly splitting all stock percentage change, this be explained in further detail.  
+\begin{table}[H]
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lll}
+Group & Old Mean close prices & New Mean close prices & Cleaned data\\
+0     & -96.501477  & -93.674731 & -95.637358\\
+1     & -63.820363  & -55.582826 & -59.234040\\
+2     & -23.063983  & -11.216318 & -13.890594\\
+3     & 19.003548   &  10.156657 & 45.569669\\
+4     & 108.276105  & 171.648150 & 278.025391
+\end{tabular}
+}
+\end{table}
+
+Comparisons of old and new mean close prices across different groups are shown below, highlighting the discrepancies. Adjusted close prices were also considered but found to have limitations, especially pre-2007 due to rounding errors and outdated dividend information \cite{nortonAdjustedClosingPrices2011}. Consequently, the study opted to use close prices. Some extreme examples provide in the table:
+
+\begin{table}[H]
+\begin{tabular}{rllrrrr}
+\toprule
+CIK & Ticker & Name & Start Price & Current Price & Percentage Change & Percentage Change Adj Close \\
+\midrule
+800954 & OMRNF & Omron Corp /Fi & 39.57 & 40.16 & 1.49 & 21375963.26 \\
+1543726 & NHNKF & Nihon Kohden Corporation/Adr & 24.77 & 23.49 & -5.17 & 5780920.55 \\
+1490927 & BDVC & Franklin Bsp Lending Corp & 0.00 & 5.15 & 5149900.23 & 5149900.23 \\
+1811530 & NXMH & Next Meats Holdings, Inc. & 0.00 & 0.13 & 1319900.03 & 1319900.03 \\
+1446705 & NTTDF & Ntt Data Corp & 46.20 & 12.50 & -72.94 & 789617.81 \\
+\bottomrule
+\end{tabular}
+\end{table}
+Author notes that further researches into a method of filter in accurate data, or assessment an alternative data source could provide value. 
+
+
+\subsubsection{Gov SEC}
+Mapping between SEC ID (CIK) and ticker was crucial. Initially, a JSON mapping file from \cite{SECGovAccessing} and the sec\_cik\_mapper library were used, mapping over 4,500 tickers from dataset with over 10000. The challenge also included handling stock and warrant information, as SEC ID sometimes mapped to multiple tickers, causing over-representation in the dataset. This was particularly evident with SPA-Cs (Special Purpose Acquisition Companies).
+
+\begin{table}[H]
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{rllrrrr}
+\toprule
+CIK & Ticker & Name & Start Price & Current Price & Percentage Change & Percentage Change Adj Close \\
+\midrule
+1844817 & AACI & Armada Acquisition Corp. I & 9.79 & 10.75 & 9.81 & 9.81 \\
+1844817 & AACIU & Armada Acquisition Corp. I & 9.92 & 10.81 & 8.97 & 8.97 \\
+1844817 & AACIW & Armada Acquisition Corp. I & 0.06 & 0.06 & 0.00 & 0.00 \\
+1853138 & AACT & Ares Acquisition Corp Ii & 10.19 & 10.38 & 1.82 & 1.82 \\
+1853138 & AACT-UN & Ares Acquisition Corp Ii & 10.18 & 10.63 & 4.42 & 4.42 \\
+1853138 & AACT-WT & Ares Acquisition Corp Ii & 0.20 & 0.20 & 0.00 & 0.00 \\
+1209028 & AAIC & Arlington Asset Investment Corp. & 14.97 & 4.62 & -69.14 & -49.16 \\
+1209028 & AAIC-PB & Arlington Asset Investment Corp. & 24.87 & 20.97 & -15.68 & 43.53 \\
+1209028 & AAIC-PC & Arlington Asset Investment Corp. & 23.48 & 23.99 & 2.17 & 59.21 \\
+1209028 & AAIN & Arlington Asset Investment Corp. & 25.02 & 23.57 & -5.80 & 8.78 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\subsubsection{Gov sec}
+The mapping between SEK ID(CIK) and ticker was vital to this project as with out there was no why of create performance based future clusters to target with ML model.
+
+To map the data-set's current ticker symbol, initially, a mapping JSON was from \cite{SECGovAccessing}; This provides over 10000 tickers and results in 4568 mapped, same as python library sec\_cik\_mapper thus it was determined for re-usability that library was the implemented solution.
+
+
+Another part tricky in mapping instance price information with regard to warrants and mixed stock and warrants present in the pricing information, from research and analysis there seems to be no fixed naming convention, neither a way filter only stock in the API request. The problem is the SEC ID or CIK will mapp to multiple times different tickers thus balance data becomes over represented in data set. This occurrence is observed in table below: 
+
+As seen in the table Armada Acquisition Corp. I with the ticker symbol AACI would be the stock, while AACIU is the combination of stock and warrants and AACIW is the warrants only.\cite{iArmadaAcquisitionCorp2021} Another example is AACT-WT which also way to display warrants. Furthermore this phenomena seems to be only present on SPAC (Special purpose acquisition company) whos sole purpose is be listed company that could purchased by an unlisted company forgoing normal procedures and stringent requirements to become listed company to ultimately raise capital. The is a lot regarding the ethics on SPAC:s, without going to far outside scope of this paper is alarming that are over represented in our model, as they opposite purpose of what the paper trying to study; using balance sheets as predictor for future stockmarket growth.
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\linewidth]{Plots/boxplot_percentage_change_old.png}
+    \caption{Enter Caption}
+    \label{fig:enter-label}
+\end{figure}
+It also observed that when removing penny stocks from the sample, the boxplot shows a median 70\% negative in stock price increase on the given; this could be even more skewed in the sense dataset provides balance sheets for many unlisted companies. Furthermore, one has to take note of the big difference in the percentage increase of the s\&p500 index within the given period, which is often referred to as being representative of us stock market; however, as of present, there is the magnificent 7 represents a total 28\% of s\&p500.
+New dataset:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\linewidth]{Plots/boxplot_percentage_change.png}
+    \caption{Enter Caption}
+    \label{fig:enter-label}
+\end{figure}
+
+We could reassess whether research provides evidence on what qualifies as a penny stock and use a fixed cut-off to detect outlier-based start prices. 
+If a stock within the given time has lost all its value, it basically indicates a situation where technically bankrupt; however, there are many occurrences within the data that are not being considered where stock is also delisted for different reasons. Without mining data from the sec gov in regard to the specific filling either delisting because the stock was purchased by a private owner or related to bankruptcy, it is hard to determine the underlying reason. The study still chose to maintain supply CIK with low current despite unbalancing the data, causing hope and precious context for the machine learning model when accessing the balance sheets.
+
+
+
+
+\subsection{Cleaning}
+
+
+To solve issue only getting stocks an not Warrant information all SEK ID where grouped and removed the ticker shortest in length in resulting 8381 row out of the initial 10422 rows. This could however result in a loss of some important information, however for case this it was important to remove irrelevant data points special, if over represented by SPAC
+
+Thought there are still duplicates present in data these more difficult to determine whether or not they provide value. The can be observed in the table below.
+
+\begin{table}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{rllrrrr}
+\toprule
+CIK & Ticker & Name & Start Price & Current Price & Percentage Change & Percentage Change Adj Close \\
+\midrule
+1091587 & ABBNY & Abb Ltd & 23.82 & 37.93 & 59.24 & 101.50 \\
+1091587 & ABLZF & Abb Ltd & 23.80 & 37.67 & 58.29 & 100.80 \\
+1049183 & ACCYY & Accor & 8.10 & 6.74 & -16.75 & -6.99 \\
+1762359 & ACRDF & Acreage Holdings, Inc. & 2.98 & 0.24 & -91.95 & -91.95 \\
+1049183 & ACRFF & Accor & 39.69 & 34.00 & -14.34 & -6.68 \\
+1762359 & ACRHF & Acreage Holdings, Inc. & 3.11 & 0.18 & -94.36 & -94.36 \\
+1489079 & ADOOY & Adaro Energy Pt/Adr/ & 6.25 & 8.20 & 31.20 & 134.04 \\
+1158838 & ADTTF & Advantest Corp & 2.09 & 28.79 & 1279.16 & 1642.44 \\
+1853044 & AERT & Aeries Technology, Inc. & 9.71 & 2.35 & -75.80 & -75.80 \\
+1110452 & AFLYY & Air France-Klm /Fi & 5.30 & 1.35 & -74.53 & -74.53 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+
+Initially, it was observed that the sample had companies with significant percentage increases over a given period; after verification of the underlying, the study found that many, although commonly referred to as penny stocks, in turn, have very high prices per stock either could stem from results of dilution or other factors. A low stock price per se does not necessarily reflect whether the underlying asset is good or bad. It is, however, often tied to more speculative trading as this study aims to identify stable companies, and it is deemed that the ten percentile will provide a balanced sample.
+\begin{table}[H]
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{rllrrr}
+\toprule
+SEC ID & Ticker & Latest Name & Start Price & Current Price & Percentage Change \\
+\midrule
+1490927 & BDVC & Business Development Corp OF America & 0.00 & 5.15 & 5149900.23 \\
+1331612 & IMTH & Fresh Harvest Products, Inc. & 0.00 & 0.27 & 270299.99 \\
+1094032 & QDMI & Dale Jarrett Racing Adventure Inc & 0.01 & 26.00 & 259900.01 \\
+1066684 & TGLO & Theglobe COM Inc & 0.00 & 0.21 & 23233.33 \\
+1514443 & AGSS & Health Revenue Assurance Holdings, Inc. & 0.01 & 0.85 & 13983.33 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+Import as the date has a lot nan value as result of empty space in comma separated list, as many companies don't use ever field available we filling their reports we'll replace the NaN values with 0 as that what empty space represents. As there was a lot missing missing data point even within an individual companies fillings on quarterly basis, furthermore there variation in what years had been filled spanned anywhere from between 2011-2017, it was determined that for use this averaging the available data for each chosen data-point. Would give the best possible sample without losing to much information the machine learning model. A balance should vary a little certain through the quarter however it should add up in the end leading the author for use case accept differce as we to decimate ratios between companies to predict long term growth.
+
+
+\subsubsection{EDA}
+
+The classification that will later be a target for the machine learning model is five groups of binned data based on min and max of Percent Change over the period Jan 2017 to November 2023; these groups are equally distributed i.e. 20\% of the data each. Thus resulting in the following:
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\linewidth]{Plots/Percentage_Change_by_Groups.png}
+    \caption{Enter Caption}
+    \label{fig:enter-label}
+\end{figure}
+
+
+After binning the data, the process normalize to give us comparative metric, from the research it was that aggregated metric such as these are common when analysis financial data. It also help normalize large descrency between company size, as this little to the current research, instead calcalute each companies balance individually gives solid foundation analysis.
+
+\begin{itemize}
+    \item \textbf{Current Ratio}: Calculated as Current Assets (\texttt{AssetsCurrent}) divided by Current Liabilities (\texttt{LiabilitiesCurrent}).
+    \item \textbf{Asset Ratio}: Computed as Total Assets (\texttt{Assets}) divided by Total Liabilities (\texttt{Liabilities}).
+    \item \textbf{Debt to Equity Ratio}: Determined by dividing Total Liabilities (\texttt{Liabilities}) by the difference between Total Assets (\texttt{Assets}) and Total Liabilities (\texttt{Liabilities}).
+    \item \textbf{Return on Assets}: Evaluated as Net Comprehensive Income (\texttt{ComprehensiveIncomeNetOfTax}) divided by Total Assets (\texttt{Assets}).
+    \item \textbf{Cash Ratio}: Calculated by dividing Cash and Cash Equivalents (\texttt{CashAndCashEquivalentsAtCarryingValue}) by Current Liabilities (\texttt{LiabilitiesCurrent}).
+    \item \textbf{Operating Cash Flow Ratio}: Derived by dividing Net Cash Provided by or Used in Operating Activities (\texttt{NetCashProvidedByUsedInOperatingActivities}) by Current Liabilities (\texttt{LiabilitiesCurrent}).
+    \item \textbf{Asset Turnover Ratio}: Calculated as Revenues (\texttt{Revenues}) divided by Total Assets (\texttt{Assets}).
+\end{itemize}
+
+The distribution of ratios look like this
+
+
+\begin{table}[H]
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrrrrrrr}
+\toprule
+ & AssetsCurrentRatio & AssetsRatio & DebtToEquityRatio & ReturnOnAssets & CashRatio & OperatingCashFlowRatio & AssetTurnoverRatio \\
+\midrule
+mean & 6.50 & 12353.37 & 4.95 & -1.32 & 5.14 & -0.18 & 0.63 \\
+std & 106.52 & 712665.66 & 44.70 & 47.07 & 106.45 & 3.39 & 2.17 \\
+min & 0.00 & 0.00 & -588.52 & -2603.12 & 0.00 & -40.84 & -16.30 \\
+25\% & 0.00 & 0.99 & 0.00 & 0.00 & 0.00 & -0.04 & 0.00 \\
+50\% & 1.17 & 1.40 & 0.82 & 0.00 & 0.13 & 0.00 & 0.21 \\
+75\% & 2.47 & 2.21 & 2.44 & 0.03 & 0.74 & 0.55 & 0.79 \\
+max & 3405.99 & 41149895.67 & 712.12 & 5.72 & 3405.99 & 102.83 & 96.68 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+
+
+\subsection{Modelling process}
+
+
+\subsection{Correlation}
+A Pearson correlation coefficient was used in a correlation matrix to validate the hypothesis and potentially detect any other attributes significant to the prediction model.
+
+\begin{equation*}
+  r =
+  \frac{ \sum_{i=1}^{n}(x_i-\bar{x})(y_i-\bar{y}) }{%
+        \sqrt{\sum_{i=1}^{n}(x_i-\bar{x})^2}\sqrt{\sum_{i=1}^{n}(y_i-\bar{y})^2}}
+\end{equation*}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\linewidth]{Plots/correlation_matrix.png}
+    \caption{Enter Caption}
+    \label{fig:enter-label}
+\end{figure}
+
+
+
+should industry be included in the analysis, as feature or perhaps as a way to group the data before the analysis
+
+
+
+\section{Experimentation and Results}
+
+\begin{table}[H]
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lllll}
+& precision    & recall & f1-score & support     \\
+0            & 0.55   & 0.68     & 0.60    & 337  \\
+1            & 0.29   & 0.22     & 0.25    & 322  \\
+2            & 0.41   & 0.41     & 0.41    & 341  \\
+3            & 0.31   & 0.24     & 0.27    & 331  \\
+4            & 0.35   & 0.41     & 0.38    & 336  \\
+accuracy     & 0.40   & 1667     &         &      \\
+macro avg    & 0.38   & 0.39     & 0.38    & 1667 \\
+weighted avg & 0.38   & 0.40     & 0.38    & 1667
+\end{tabular}
+}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\linewidth]{Plots/feature_importances.png}
+    \caption{Enter Caption}
+    \label{fig:enter-label}
+\end{figure}
+
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\linewidth]{Plots/precision_recall_curve.png}
+    \caption{Enter Caption}
+    \label{fig:enter-label}
+\end{figure}
+
+
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\linewidth]{Plots/confusion_matrix.png}
+    \caption{Enter Caption}
+    \label{fig:enter-label}
+\end{figure}
+
+What observed in the confusion matrix is that there tobe a certain differentiation between
+
+
+
+
+\begin{figure}[H]
+
+    \includegraphics[width=0.45\linewidth]{Plots/roc_curve_class_0.png}
+    \caption{Enter Caption}
+    \label{fig:enter-label}
+\end{figure}
+
+\begin{figure}[H]
+    \includegraphics[width=0.45\linewidth]{Plots/roc_curve_class_1.png}
+    \caption{Enter Caption}
+    \label{fig:enter-label}
+\end{figure}
+\begin{figure}
+    \centering
+    \includegraphics[width=0.45\linewidth]{Plots/roc_curve_class_2.png}
+    \caption{Enter Caption}
+    \label{fig:enter-label}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.45\linewidth]{Plots/roc_curve_class_3.png}
+    \caption{Enter Caption}
+    \label{fig:enter-label}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.45\linewidth]{Plots/roc_curve_class_4.png}
+    \caption{Enter Caption}
+    \label{fig:enter-label}
+\end{figure}
+
+
+\subsection{Experimental setup}
+
+Initially multiple methods where evaluated such as K-mean for use clustering and matching mean market increases over time and also decision tree however this resulted in worse intial results:
+
+
+
+
+
+\subsection{Discussion of results}
+
+thought results seem low it might be depending on how close the prediction are if for example it miss classifies a 3 as 4 it would be that bad, however if it missclassifing 0 as 4 would act very predictor.  
+
+\begin{tabular}{lrr}
+\toprule
+Group & Predicted Percentage & Actual Percentage \\
+\midrule
+0 & -14.73 & -95.64 \\
+1 & 41.69 & -59.23 \\
+2 & 6.77 & -13.89 \\
+3 & 59.92 & 45.57 \\
+4 & 62.81 & 278.03 \\
+\bottomrule
+\end{tabular}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\linewidth]{Plots/monthly_average_close_price.png}
+    \caption{Enter Caption}
+    \label{fig:enter-label}
+\end{figure}
+
+\subsection{Sources of Error}
+
+There so many assumptions being made through study, that there a chance for multiple errors 
+
+
+\section{Conclusion}
+
+To conclude the stock market is hard to predict.
