@@ -4,6 +4,8 @@ In a market driven by hype, do companies with stronger finances hold up better w
 
 It is a follow-up to a 2023 study from the Machine Learning course in the BSc Applied Data Science at Noroff University College. That study ([`paper_2023/`](paper_2023/)) asked the same question over the long run: it classified about 8,400 US-listed companies by their 2011–2016 balance-sheet ratios (from SEC XBRL filings, keeping companies that later lost all their value) into five groups by stock performance from January 2017 to November 2023. A random forest reached 40% accuracy against 20% for chance. The 2026 study tests the short run: one sharp sell-off. The analysis was carried out in December 2026.
 
+**Read the full write-up: [REPORT.md](REPORT.md).**
+
 ![S&P 500 around the 2025 sell-off](figures/event_window.png)
 
 ## Findings
