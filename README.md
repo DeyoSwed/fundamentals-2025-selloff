@@ -2,7 +2,7 @@
 
 In a market driven by hype, do companies with stronger finances hold up better when it turns? Between 19 February and 8 April 2025 the S&P 500 fell 18.8% after two years of AI-driven gains, then rose 38.5% from the low by year end. This project tests whether FY2024 fundamentals (leverage, debt service, profitability, growth and valuation, all public before the fall) explain how far each of 334 S&P 500 stocks fell and how much it recovered, beyond what beta and sector already explain.
 
-It is a follow-up to a 2023 study from the Machine Learning course in the BSc Applied Data Science at Noroff University College. That study ([`paper_2023/`](paper_2023/)) asked the same question over the long run: it classified about 8,400 US-listed companies by their 2011–2016 balance-sheet ratios (from SEC XBRL filings, keeping companies that later lost all their value) into five groups by stock performance from January 2017 to November 2023. A random forest reached 40% accuracy against 20% for chance. The 2026 study tests the short run: one sharp sell-off. The analysis was carried out in December 2026.
+It is a follow-up to a 2023 study from the Machine Learning course in the BSc Applied Data Science at Noroff University College. That study ([`paper_2023/`](paper_2023/)) asked the same question over the long run: it classified 3,652 US-listed companies by the ratios in their latest annual balance sheet before 2017 (mostly fiscal 2016; from SEC XBRL filings, keeping companies that later lost all their value) into five groups by stock performance from January 2017 to November 2023. A random forest reached 35% accuracy against 20% for chance. (The paper submitted in 2023 reported 40%; that figure could not be reproduced from the saved files, so the paper was corrected in 2026 using a re-run of the original notebook.) The 2026 study tests the short run: one sharp sell-off. The analysis was carried out in December 2026.
 
 ![S&P 500 around the 2025 sell-off](figures/event_window.png)
 
@@ -20,7 +20,7 @@ It is a follow-up to a 2023 study from the Machine Learning course in the BSc Ap
 
 ![Full-model coefficients](figures/coefficients.png)
 
-**How it fits with the 2023 study.** Over six years, balance-sheet ratios carried a modest signal (2023: 40% accuracy on five groups vs 20% chance). Over seven weeks in 2025 they carried almost none once market exposure was known. Read together: fundamentals may matter for which companies compound over years, but in a fast, policy-driven sell-off, stocks move with the market. A multi-year bust such as 2000–2002 or 2008, where refinancing risk can sink indebted firms, would be the natural next test.
+**How it fits with the 2023 study.** Over six years, balance-sheet ratios carried a modest signal (2023: 35% accuracy on five groups vs 20% chance). Over seven weeks in 2025 they carried almost none once market exposure was known. Read together: fundamentals may matter for which companies compound over years, but in a fast, policy-driven sell-off, stocks move with the market. A multi-year bust such as 2000–2002 or 2008, where refinancing risk can sink indebted firms, would be the natural next test.
 
 ## Method
 
