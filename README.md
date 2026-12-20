@@ -52,7 +52,7 @@ jupyter notebook notebooks/analysis.ipynb
 
 Data is not committed: Yahoo Finance data is for personal use, so fetch your own copy. Yahoo revises statements over time, so a fresh download can shift the numbers slightly. Results above use data downloaded in December 2026.
 
-The 2023 paper is kept in a separate private repository; this repository holds the code.
+[Read the 2023 paper (PDF)](https://www.kristoferdeyoung.com/portfolio/Kristofer_DeYoung_Economic_fundamentals_2023.pdf). Its LaTeX source is kept in a separate private repository; this repository holds the code.
 
 ## Limits
 
